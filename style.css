@@ -43,3 +43,17 @@ button:active{transform:scale(.97)}
 .flash.green{background:radial-gradient(circle,rgba(255,220,100,.35),transparent 70%);animation:flash .3s ease-out}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
 @media (max-width:520px){.panel h1{font-size:28px}.score-box span:last-child{font-size:28px}}
+
+.hud-right{padding-top:36px}
+.version-tag{font-size:11px;opacity:.55;letter-spacing:1px;margin-top:2px}
+.bomb-count{font-size:12px;color:#ff9b9b;letter-spacing:1px;margin-top:2px}
+.about-btn{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;z-index:30;width:auto;padding:6px 12px;font-size:12px;letter-spacing:1px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.25);pointer-events:auto}
+.about-overlay{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(6,3,16,.8);backdrop-filter:blur(6px);padding:20px}
+.about-overlay.show{display:flex}
+.about-panel{width:min(90vw,400px);padding:26px;border-radius:20px;background:linear-gradient(160deg,rgba(80,45,140,.95),rgba(30,16,60,.97));border:1px solid rgba(255,255,255,.18);color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.about-panel h2{font-size:24px;margin-bottom:14px;letter-spacing:4px}
+.about-desc{font-size:14px;line-height:1.7;opacity:.9;margin-bottom:18px}
+.about-info{display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.6;background:rgba(255,255,255,.07);padding:14px;border-radius:12px;margin-bottom:18px;word-break:break-all}
+.about-info p{margin:0}
+.about-info a{color:#8ffff0}
+.about-close{margin-top:0}

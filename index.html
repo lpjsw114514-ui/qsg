@@ -9,6 +9,7 @@
 </head>
 <body>
 <div id="stage">
+  <button id="aboutBtn" class="about-btn">关于</button>
   <canvas id="game3d"></canvas>
   <canvas id="fx"></canvas>
 
@@ -17,6 +18,8 @@
       <div class="score-box"><span class="label">得分</span><span id="score">0</span></div>
       <div class="best-box"><span class="label">最高单局</span><span id="best">0</span></div>
       <div id="mode" class="mode"></div>
+      <div id="bombCount" class="bomb-count">炸弹 0/5</div>
+      <div class="version-tag">v1.0.2</div>
     </div>
     <div class="hud-right">
       <div class="progress-wrap">
@@ -35,7 +38,7 @@
       <div class="tips">
         <div><span class="ico">🍉</span>切中水果 +10 分</div>
         <div><span class="ico">💣</span>切到炸弹 -50 分</div>
-        <div><span class="ico">🏆</span>对应难度达标即胜利</div>
+        <div><span class="ico">🏆</span>5 秒不切断连切 · 5 炸弹结束</div>
       </div>
       <div id="difficultyGrid" class="difficulty-grid">
         <button class="diff-btn" data-diff="rookie">新手<small>目标 10000</small></button>
@@ -45,6 +48,19 @@
       </div>
       <button id="backBtn" class="back-btn">返回难度选择</button>
       <p class="hint">支持手指滑动 / 鼠标拖动</p>
+    </div>
+  </div>
+
+  <div id="aboutOverlay" class="about-overlay">
+    <div class="about-panel">
+      <h2>关于</h2>
+      <p class="about-desc">这是《切水果》1.0.2 版本：切到炸弹或 5 秒不切会断开连切，水果分布在不同深度平面，切到 5 个炸弹自动结束。</p>
+      <div class="about-info">
+        <p>开发者邮箱：lpjsw114514@hotmail.com</p>
+        <p>QQ交流群：1125056057</p>
+        <p>源码：<a href="https://github.com/lpjsw114514-ui/qsg" target="_blank" rel="noopener">https://github.com/lpjsw114514-ui/qsg</a></p>
+      </div>
+      <button id="aboutClose" class="about-close">关闭</button>
     </div>
   </div>
 

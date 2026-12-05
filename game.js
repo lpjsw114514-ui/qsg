@@ -11,6 +11,7 @@
   const winTargetEl = document.getElementById('winTarget');
   const progressFill = document.getElementById('progressFill');
   const comboEl = document.getElementById('combo');
+  const bombEl = document.getElementById('bombCount');
   const overlay = document.getElementById('overlay');
   const titleEl = overlay.querySelector('h1');
   const subtitleEl = overlay.querySelector('.subtitle');
@@ -54,9 +55,12 @@
   const TARGET_FRUITS = 5;
   const BOMB_CHANCE = 0.14;
   const BOMB_PENALTY = 50;
+  const BOMB_DEATH = 5;
+  const COMBO_WINDOW = 5;
+  const DEPTH_LANES = [-2, -1, 0, 1, 2];
 
   let state = 'menu';
-  let score = 0, best = 0;
+  let score = 0, best = 0, bombHits = 0;
   let elapsed = 0, spawnCooldown = 0, comboCount = 0, comboTimer = 0;
   let difficulty = DIFFICULTIES.rookie;
   let shake = 0, clock = 0;
@@ -71,6 +75,7 @@
   } catch (e) { best = 0; }
   bestEl.textContent = best;
   updateHud();
+  updateBombHud();
 
   /* ---------- 工具 ---------- */
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -81,6 +86,20 @@
     const d = state === 'playing' ? difficulty : DIFFICULTIES.rookie;
     const boost = state === 'playing' ? Math.min(elapsed * d.gravAccel, d.maxGravBoost) : 0;
     return d.grav + boost;
+  }
+
+  // 每个水果占用独立深度平面，避免多个水果处在同一平面
+  function freeLane() {
+    const used = {};
+    fruits.forEach(function (f) { if (!f.cut && typeof f.lane === 'number') used[f.lane] = true; });
+    for (let i = 0; i < DEPTH_LANES.length; i++) {
+      if (!used[i]) return i;
+    }
+    return Math.floor(Math.random() * DEPTH_LANES.length);
+  }
+
+  function updateBombHud() {
+    if (bombEl) bombEl.textContent = '炸弹 ' + bombHits + '/' + BOMB_DEATH;
   }
 
   function updateHud() {
@@ -282,7 +301,8 @@
       spark.position.set(-0.08, radius + 0.42, 0);
       group.add(spark);
     }
-    group.position.set(x, -viewH / 2 - 1.6, rand(-1.2, 1.2));
+    const lane = freeLane();
+    group.position.set(x, -viewH / 2 - 1.6 + rand(-0.35, 0), DEPTH_LANES[lane]);
     group.rotation.set(rand(0, 6), rand(0, 6), rand(0, 6));
     group.userData.radius = radius;
     scene.add(group);
@@ -294,7 +314,7 @@
     const targetX = rand(-viewW * 0.3, viewW * 0.3);
     const speedX = (targetX - x) / (2 * speedY / g);
     return {
-      obj: group, type: type, radius: radius, cfg: cfg, cut: false, grav: g,
+      obj: group, type: type, radius: radius, cfg: cfg, cut: false, grav: g, lane: lane,
       vel: new THREE.Vector3(clamp(speedX, -5.5, 5.5), speedY, 0),
       spin: new THREE.Vector3(rand(-2.4, 2.4), rand(-2.4, 2.4), rand(-1.8, 1.8))
     };
@@ -389,8 +409,14 @@
       score = Math.max(0, score - BOMB_PENALTY);
       updateHud();
       addText(sp.x, sp.y - 20, '-' + BOMB_PENALTY, '#ff6b6b');
+      comboCount = 0;
+      comboTimer = 0;
+      comboEl.classList.remove('show');
+      bombHits++;
+      updateBombHud();
       removeFruit(f);
       fruits.splice(fruits.indexOf(f), 1);
+      if (bombHits >= BOMB_DEATH) finishGame('bomb');
       return;
     }
 
@@ -407,7 +433,7 @@
     fruits.splice(fruits.indexOf(f), 1);
 
     comboCount++;
-    comboTimer = 1.0;
+    comboTimer = COMBO_WINDOW;
     const gain = f.cfg.score + Math.max(0, comboCount - 1) * 5;
     score += gain;
     updateHud();
@@ -447,11 +473,13 @@
     difficulty = DIFFICULTIES[key] || DIFFICULTIES.rookie;
     state = 'playing';
     score = 0; elapsed = 0; spawnCooldown = 0; comboCount = 0; comboTimer = 0;
+    bombHits = 0;
     modeEl.textContent = '难度 · ' + difficulty.name;
     comboEl.classList.remove('show');
     overlay.classList.remove('show', 'over');
     clearScene();
     updateHud();
+    updateBombHud();
     sound(660, .18, 'triangle', .07);
   }
 
@@ -466,10 +494,12 @@
     score = 0;
     updateHud();
     state = reason === 'win' ? 'win' : 'over';
-    titleEl.textContent = reason === 'win' ? '恭喜通关！' : '本局结束';
+    titleEl.textContent = reason === 'win' ? '恭喜通关！' : (reason === 'bomb' ? '炸弹切太多啦！' : '本局结束');
     subtitleEl.textContent = reason === 'win'
       ? '达成 ' + difficulty.name + ' 目标 ' + difficulty.win + ' 分！'
-      : '本局 ' + finalScore + ' 分 · 最高 ' + best + ' 分';
+      : (reason === 'bomb'
+        ? '切到 ' + BOMB_DEATH + ' 个炸弹 · 本局 ' + finalScore + ' 分'
+        : '本局 ' + finalScore + ' 分 · 最高 ' + best + ' 分');
     overlay.classList.add('over');
     setTimeout(() => overlay.classList.add('show'), reason === 'win' ? 300 : 200);
   }
@@ -637,6 +667,18 @@
     }
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
+  }
+
+
+  var aboutBtn = document.getElementById('aboutBtn');
+  var aboutOverlay = document.getElementById('aboutOverlay');
+  var aboutClose = document.getElementById('aboutClose');
+  if (aboutBtn && aboutOverlay && aboutClose) {
+    aboutBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    aboutBtn.addEventListener('click', function () { aboutOverlay.classList.add('show'); });
+    aboutClose.addEventListener('click', function () { aboutOverlay.classList.remove('show'); });
+    aboutOverlay.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    aboutOverlay.addEventListener('click', function (e) { if (e.target === aboutOverlay) aboutOverlay.classList.remove('show'); });
   }
 
   requestAnimationFrame(loop);
