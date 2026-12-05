@@ -1,0 +1,45 @@
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#120a24;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;user-select:none;touch-action:none}
+#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 120%,#3a1d5e 0%,#1d1038 45%,#0b0618 100%);overflow:hidden}
+#game3d,#fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fx{pointer-events:none}
+#hud{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:max(16px,env(safe-area-inset-top)) 18px 0;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.hud-left{display:flex;flex-direction:column;gap:2px}
+.score-box,.best-box{display:flex;align-items:baseline;gap:8px}
+.score-box span:last-child{font-size:34px;font-weight:800;color:#ffd76e}
+.best-box span:last-child{font-size:16px;color:#cbb6ff}
+.label{font-size:13px;opacity:.75;letter-spacing:2px}
+.mode{margin-top:4px;font-size:13px;font-weight:700;color:#8ffff0;letter-spacing:2px;min-height:18px}
+.hud-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.progress-wrap{width:190px;max-width:44vw}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-bottom:5px;letter-spacing:1px}
+.progress-label b{color:#8ffff0;font-size:14px}
+.progress-bar{height:8px;border-radius:8px;background:rgba(255,255,255,.16);overflow:hidden}
+#progressFill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#7dffcf,#ffd76e);transition:width .25s}
+.end-btn{pointer-events:auto;width:auto;padding:6px 14px;font-size:12px;letter-spacing:1px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.25)}
+.combo{height:24px;font-size:18px;font-weight:800;color:#7dffcf;opacity:0;transform:translateY(-6px);transition:.18s}
+.combo.show{opacity:1;transform:translateY(0)}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,5,24,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+.overlay.show{opacity:1;pointer-events:auto}
+.panel{width:min(90vw,420px);padding:32px 28px;border-radius:24px;background:linear-gradient(160deg,rgba(90,50,150,.9),rgba(35,18,70,.95));border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 70px rgba(0,0,0,.55);text-align:center;color:#fff}
+.panel h1{font-size:34px;letter-spacing:4px;background:linear-gradient(90deg,#ff9ec4,#ffd76e,#8ffff0);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.subtitle{font-size:14px;opacity:.8;margin-bottom:22px}
+.tips{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;font-size:14px;opacity:.92}
+.tips div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);padding:8px 14px;border-radius:12px}
+.ico{font-size:18px}
+button{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#ff7eb3,#ffb357);color:#2a1030;font-size:18px;font-weight:800;letter-spacing:3px;cursor:pointer;box-shadow:0 8px 24px rgba(255,126,179,.35)}
+button:active{transform:scale(.97)}
+.difficulty-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.diff-btn{padding:12px 6px;font-size:17px;letter-spacing:1px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.06));color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.2)}
+.diff-btn small{font-size:11px;font-weight:400;opacity:.7;letter-spacing:0}
+.diff-btn[data-diff="hard"]{background:linear-gradient(150deg,rgba(255,140,90,.35),rgba(120,40,20,.2))}
+.diff-btn[data-diff="god"]{background:linear-gradient(150deg,rgba(255,70,120,.4),rgba(90,0,40,.3))}
+.back-btn{display:none;margin-top:10px}
+#overlay.over .difficulty-grid{display:none}
+#overlay.over .back-btn{display:block}
+.hint{font-size:12px;opacity:.55;margin-top:10px}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:9}
+.flash.red{background:radial-gradient(circle,rgba(255,60,60,.55),rgba(120,0,0,.15));animation:flash .45s ease-out}
+.flash.green{background:radial-gradient(circle,rgba(255,220,100,.35),transparent 70%);animation:flash .3s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+@media (max-width:520px){.panel h1{font-size:28px}.score-box span:last-child{font-size:28px}}

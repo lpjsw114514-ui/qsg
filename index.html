@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120a24">
+<title>切水果</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game3d"></canvas>
+  <canvas id="fx"></canvas>
+
+  <div id="hud">
+    <div class="hud-left">
+      <div class="score-box"><span class="label">得分</span><span id="score">0</span></div>
+      <div class="best-box"><span class="label">最高单局</span><span id="best">0</span></div>
+      <div id="mode" class="mode"></div>
+    </div>
+    <div class="hud-right">
+      <div class="progress-wrap">
+        <div class="progress-label"><span>本局目标</span><span><b id="scoreNow">0</b> / <span id="winTarget">10000</span></span></div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+      <div id="combo" class="combo"></div>
+      <button id="endBtn" class="end-btn">结束本局</button>
+    </div>
+  </div>
+
+  <div id="overlay" class="overlay show">
+    <div class="panel">
+      <h1>切水果</h1>
+      <p class="subtitle">选择难度，滑动切开飞起的 3D 水果</p>
+      <div class="tips">
+        <div><span class="ico">🍉</span>切中水果 +10 分</div>
+        <div><span class="ico">💣</span>切到炸弹 -50 分</div>
+        <div><span class="ico">🏆</span>对应难度达标即胜利</div>
+      </div>
+      <div id="difficultyGrid" class="difficulty-grid">
+        <button class="diff-btn" data-diff="rookie">新手<small>目标 10000</small></button>
+        <button class="diff-btn" data-diff="easy">简单<small>目标 20000</small></button>
+        <button class="diff-btn" data-diff="hard">困难<small>目标 50000</small></button>
+        <button class="diff-btn" data-diff="god">神<small>目标 100000</small></button>
+      </div>
+      <button id="backBtn" class="back-btn">返回难度选择</button>
+      <p class="hint">支持手指滑动 / 鼠标拖动</p>
+    </div>
+  </div>
+
+  <div id="flash" class="flash"></div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
